@@ -1,0 +1,21 @@
+# Welcome to the xml2csv wiki!
+
+xml2csv is a command line utility and library that can be used to convert XML files to CSV (comma separated values) files.
+
+## Key Features:
+* Processes multiple XML files that match user-specified filters.
+* Create many CSV files from a single set of XML files based on 1..n relationships between XML nodes and their descendants.
+* Built as a standalone Jar file with no dependencies other than the Java 1.6 JRE, for easy deployment.
+* Inline, multi-value mappings, allowing for a variable number of values for a single record.
+* Paid support available from [Locima Ltd](http://locima.com).
+* Fast (proper benchmarks coming soon).
+* Scalable to as many XML input documents as you need.  Only one XML document needs to be held in memory at one time.
+* Use via a command line interface or library.
+* Source code licensed under the Microsoft Permissive License (MS-PL), so you can exploit with confidence!
+* Fully commented source code so you can understand and extend easily.
+* Based on open source software (Apache Commons, Xerces, QOS Logback, Saxon HE, Jar-In-Jar Loader).
+* Build with Apache Ant and Ivy using a single command (`ant build-jar`).
+
+# Tutorial
+
+See the Tutorial page for a tutorial, based on the unit tests provided with the project.
