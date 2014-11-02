@@ -64,6 +64,7 @@ Let's say I want my output, `People.csv`, to be in this format:
 	Jones,Wendy,31
 	
 This is the mapping, `PeopleConfig.xml`, that will produce that output:
+
 	<?xml version="1.0" encoding="UTF-8"?>
 	<m:MappingConfiguration xmlns:m="http://locima.com/xml2csv/MappingConfiguration" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 		<m:MappingList mappingRoot="/people/person" name="People">
