@@ -32,7 +32,7 @@ If you want your IDE to help you create and edit files, then the XML Schema (XSD
 
 ### Creating an empty configuration file
 
-Here's an empty configuration file:
+Here's an empty configuration file: 
 
 	<?xml version="1.0" encoding="UTF-8"?>
 	<m:MappingConfiguration
@@ -43,7 +43,7 @@ Here's an empty configuration file:
 
 Let's create a sample XML document `People.xml` from which we're going to extract some CSV files:
 
-<?xml version="1.0" encoding="UTF-8"?>
+	<?xml version="1.0" encoding="UTF-8"?>
 	<people>
 		<person lastname="Smith">
 			<firstname>Bob</firstname>
@@ -51,7 +51,7 @@ Let's create a sample XML document `People.xml` from which we're going to extrac
 		</person>
 		<person lastname="Jones">
 			<firstname>Wendy</firstname>
-			<age>31</age>
+	hyper		<age>31</age>
 		</person>
 	</people>
 
@@ -63,7 +63,7 @@ Let's say I want my output, `People.csv`, to be in this format:
 	Jones,Wendy,31
 	
 This is the mapping, `PeopleConfig.xml`, that will produce that output:
-<?xml version="1.0" encoding="UTF-8"?>
+	<?xml version="1.0" encoding="UTF-8"?>
 	<m:MappingConfiguration xmlns:m="http://locima.com/xml2csv/MappingConfiguration" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 		<m:MappingList mappingRoot="/people/person" name="People">
 			<m:Mapping name="Last Name" xPath="@lastname" />
