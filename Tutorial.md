@@ -58,6 +58,7 @@ Let's create a sample XML document `People.xml` from which we're going to extrac
 This XML file defines two people, Bob Smith (aged 30) and Wendy Jones (aged 31).
 
 Let's say I want my output, `People.csv`, to be in this format:
+
 	Last Name,First Name,Age
 	Smith,Bob,30
 	Jones,Wendy,31
