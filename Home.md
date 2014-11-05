@@ -10,12 +10,12 @@ xml2csv is a Java 1.6 based command line utility and library that can be used to
 * Paid support available from [Locima Ltd](http://locima.com).
 * Fast (proper benchmarks coming soon).
 * Scalable to as many XML input documents as you need.  Only one XML document needs to be held in memory at one time.
-* Use via a command line interface or library.
-* Source code licensed under the Microsoft Permissive License (MS-PL), so you can exploit with confidence!
+* Use via a command line interface or integrated in to your own applications.
+* Source code licensed under the Microsoft Public License ([MS-PL](http://opensource.org/licenses/MS-PL)), so you can exploit with confidence!
 * Fully commented source code so you can understand and extend easily.
 * Based on open source software (Apache Commons, Apache Xerces, QOS slf4j, Saxonica Saxon HE, Eclipse Jar-In-Jar Loader).
 * Build with Apache Ant and Ivy using a single command (`ant build-jar`).
 
 # Tutorial
 
-See the Tutorial page for a tutorial, based on the unit tests provided with the project.
+See the [Tutorial] page for a tutorial, based on the unit tests provided with the project.
