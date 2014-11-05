@@ -1,11 +1,11 @@
 # Welcome to the xml2csv wiki!
 
-xml2csv is a Java 1.6 based command line utility and library that can be used to convert XML files to CSV (comma separated values) files.
+xml2csv is a Java 1.6 based command line utility and library that can be used to convert [XML](http://www.w3.org/TR/xml/) files to [CSV](http://en.wikipedia.org/wiki/Comma-separated_values) (comma separated values) files.
 
 ## Key Features:
 * Processes multiple XML files that match user-specified filters.
 * Create many CSV files from a single set of XML files based on 1..n relationships between XML nodes and their descendants.
-* Built as a standalone Jar file with no dependencies other than the Java 1.6 JRE, for easy deployment.
+* Built as a standalone Jar file with no dependencies other than the [Oracle Java 1.6 JRE or later](http://www.java.com), for easy deployment.
 * Inline, multi-value mappings, allowing for a variable number of values for a single record.
 * Paid support available from [Locima Ltd](http://locima.com).
 * Fast (proper benchmarks coming soon).
@@ -13,8 +13,8 @@ xml2csv is a Java 1.6 based command line utility and library that can be used to
 * Use via a command line interface or integrated in to your own applications.
 * Source code licensed under the Microsoft Public License ([MS-PL](http://opensource.org/licenses/MS-PL)), so you can exploit with confidence!
 * Fully commented source code so you can understand and extend easily.
-* Based on open source software (Apache Commons, Apache Xerces, QOS slf4j, Saxonica Saxon HE, Eclipse Jar-In-Jar Loader).
-* Build with Apache Ant and Ivy using a single command (`ant build-jar`).
+* Based on open source software ([Apache Commons](http://commons.apache.org), [Apache Xerces](http://xerces.apache.org/), [QOS slf4j](http://slf4j.org/), [Saxonica Saxon HE](http://sourceforge.net/projects/saxon/files/Saxon-HE/), [Eclipse](http://www.eclipse.org) Jar-In-Jar Loader).
+* Build with [Apache Ant](http://ant.apache.org) and [Ivy](http://ant.apache.org/ivy/) using a single command (`ant build-jar`).
 
 # Tutorial
 
