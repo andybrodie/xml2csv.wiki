@@ -18,4 +18,4 @@ xml2csv is a Java 1.6 based command line utility and library that can be used to
 
 # Tutorial
 
-See the [Tutorial] page for a tutorial, based on the unit tests provided with the project.
+See the [[Tutorial]] page for a tutorial, based on the unit tests provided with the project.
