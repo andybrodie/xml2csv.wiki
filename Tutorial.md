@@ -51,7 +51,7 @@ Let's create a sample XML document `People.xml` from which we're going to extrac
 		</person>
 		<person lastname="Jones">
 			<firstname>Wendy</firstname>
-	hyper		<age>31</age>
+			<age>31</age>
 		</person>
 	</people>
 
