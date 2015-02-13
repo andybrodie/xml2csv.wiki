@@ -45,9 +45,9 @@ xml2csv consists of some simple constructs, such as lazy or greedy mappings (see
 
 xml2csv has the capability to output trace information that explains what it is up to at every step of the conversion.  To see this output you need to override the default logging behaviour.
 
-xml2csv uses Qos Logback ([http://logback.qos.ch/]) to manage logging, so you need to understand Logback to enable this.
+xml2csv uses Qos Logback http://logback.qos.ch/ to manage logging, so you need to understand Logback to enable this.
 
-If you've cloned xml2csv from Github ([http://github.com/andybrodie/xml2csv)]) then using `testsrc\logback-test.xml` will output a __massive__ amount of trace information to the console:
+If you've cloned xml2csv from Github http://github.com/andybrodie/xml2csv) then using `testsrc\logback-test.xml` will output a __massive__ amount of trace information to the console:
 
 	java.exe -Dlogback.configurationFile=logback-test.xml -jar xml2csv-standalone.jar _insert your parameters here_
 	
@@ -82,7 +82,7 @@ You can configure Logback to write the same information to a file, use the follo
 		</root>
 	</configuration>
 
-onfiguring Logback, go to ([http://logback.qos.ch/manual/configuration.html]).
+For more information on configuring Logback, go to http://logback.qos.ch/manual/configuration.html.
 
 ## I've found a bug or have ideas for new features.
 
