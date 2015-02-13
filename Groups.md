@@ -171,7 +171,7 @@ What's happening inside xml2csv is as follows:
 		</basket>
 4. And, pull the first field, i.e. `Apple`
 5. The record is complete (as both container and mapping are Lazy), so move on to the next record and increment the group index.
-6. For the second record, get the second container and second mapping.  So the basket is
+6. For the second record, get the second container and second mapping.  So the basket is:
 
 			<basket>
 				<fruit>Strawberry</fruit>
@@ -181,4 +181,6 @@ What's happening inside xml2csv is as follows:
 7. And the second item in this basket is `Raspberry`.
 8. Repeat for the third record.
 
-Therefore, you get the first fruit from the first basket, the second fruit from the second basket, and third fruit from the third basket.
+Therefore, you get the first fruit from the first basket (`Apple`), the second fruit from the second basket (`Raspberry`), and third fruit from the third basket (`Ackee`).
+
+Whilst this might be the desired result, it usually won't be.
