@@ -66,6 +66,7 @@ For clarity, this document has 4 levels of hierarchy.  The top level is `Level1`
 This mapping configuration instructs xml2csv to put all the values of `Level1` and `Level2` in pairs on separate records.  However, all the `Level3` and `Level4` values should be flattened in to a single record.
 
 This is the output:
+
 	Level1,Level2,Level3_1,Level4_1_1,Level4_1_2,Level4_1_3,Level4_1_4,Level4_1_5,Level4_1_6,Level3_2,Level4_2_1,Level4_2_2,Level4_2_3,Level4_2_4,Level4_2_5,Level4_2_6,Level3_3,Level4_3_1,Level4_3_2,Level4_3_3,Level4_3_4,Level4_3_5,Level4_3_6
 	L1_1,L2_1_1,L3_1_1,L4_1_1_1_1,L4_1_1_1_2,,,,,L3_1_1_2,L4_1_1_2_1,L4_1_1_2_2,L4_1_1_2_3,L4_1_1_2_4,L4_1_1_2_5,L4_1_1_2_6,,,,,,,
 	L1_1,L2_1_2,L3_1_2_1,L4_1_2_1_1,L4_1_2_1_2,,,,,L3_1_2_2,L4_1_2_2_1,L4_1_2_2_2,L4_1_2_2_3,,,,L3_1_2_3,,,,,,
