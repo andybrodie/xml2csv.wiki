@@ -31,11 +31,11 @@ i.e. change your input XML document so the default namespace is the namespace of
 
 The correct way to fix this is to change your configuration file to use a namespace prefix for the mapping configuration:
 
-	<m:MappingConfiguration xmlns:m="http://locima.com/xml2csv/MappingConfiguration" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-		<m:MappingList mappingRoot="data">
-			<m:Mapping value=name"/>
-		</m:MappingList>
-	</m:MappingConfiguration>
+	<__m__:MappingConfiguration __xmlns:m__="http://locima.com/xml2csv/MappingConfiguration" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+		<__m__:MappingList mappingRoot="data">
+			<__m__:Mapping value=name"/>
+		</__m__:MappingList>
+	</__m__:MappingConfiguration>
 
 Now your xml2csv will find and convert your XML document correctly.
 
