@@ -19,3 +19,9 @@ xml2csv is a Java 1.6 based command line utility and library that can be used to
 # Tutorial
 
 See the [[Tutorial]] page for a tutorial, based on the unit tests provided with the project.
+
+# More Information
+
+* [[Groups]] - Group numbers control how different fields are combined in to one or more records.
+* [[Greedy]] - Mappings can be Greedy or Lazy, which affects whether fields are split over rows or "inlined".
+* [[Pivot]] - Pivot mappings allow dynamic definition of mappings based on data.

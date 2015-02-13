@@ -118,4 +118,65 @@ As stated at the top of this document, greedy groups cannot have group numbers. 
 As greedy mappings output all of their values for each record, it therefore makes no sense to assign a group number.
 
 ## Common Errors when using Groups
-Setting a container and a group number to th
+Setting a container and a mapping to the same group number is rarely desired and can lead to strange looking outputs.
+
+Take the following example XML and configuration:
+
+	<?xml version="1.0" encoding="UTF-8"?>
+	<baskets>
+		<basket>
+			<fruit>Apple</fruit>
+			<fruit>Pear</fruit>
+			<fruit>Banana</fruit>
+		</basket>
+		<basket>
+			<fruit>Strawberry</fruit>
+			<fruit>Raspberry</fruit>
+			<fruit>Gooseberry</fruit>
+		</basket>
+		<basket>
+			<fruit>Kumquat</fruit>
+			<fruit>Tomato</fruit>
+			<fruit>Ackee</fruit>
+		</basket>
+	</baskets>
+
+	<?xml version="1.0" encoding="UTF-8"?>
+	<!--Show what happens when you set contains and mappings to the same group number -->
+	<m:MappingConfiguration xmlns:m="http://locima.com/xml2csv/MappingConfiguration" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+		<m:MappingList name="FruitBasket" group="1" mappingRoot="root/basket">
+			<m:Mapping xPath="fruit" />
+		</m:MappingList>
+	</m:MappingConfiguration>
+
+> Note that we've only coerced the the group for the MappingList.  This shows how easy it is to screw up when only specifying group numbers on some elements.  What's happening here is that the `MappingList` and the `Mapping` are both using group 1.
+
+The output of this is as follows:
+
+	fruit
+	Apple
+	Raspberry
+	Ackee
+
+What's happening inside xml2csv is as follows:
+
+1. xml2csv finds a container with three results (three baskets) and a three mapping results with three results each.
+2. As they share the same group number, for each record, increment the index of the group we're processing.
+3. For the first record, pull the first record from group 1 for both container and mapping.  So this is:
+	<basket>
+		<fruit>Apple</fruit>
+		<fruit>Pear</fruit>
+		<fruit>Banana</fruit>
+	</basket>
+4. And, pull the first field, i.e. `Apple`
+5. The record is complete (as both container and mapping are Lazy), so move on to the next record and increment the group index.
+6. For the second record, get the second container and second mapping.  So the basket is:
+		<basket>
+			<fruit>Strawberry</fruit>
+			<fruit>Raspberry</fruit>
+			<fruit>Gooseberry</fruit>
+		</basket>
+7. And the second item in this basket is `Raspberry`.
+8. Repeat for the third record.
+
+Therefore, you get the first fruit from the first basket, the second fruit from the second basket, and third fruit from the third basket.
