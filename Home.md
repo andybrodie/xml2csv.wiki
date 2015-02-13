@@ -25,6 +25,4 @@ See the following wiki pages for more aspects on controlling the mapping from in
 * [[Groups]] - Group numbers control how different fields are combined in to one or more records.
 * [[Greedy]] - Mappings can be Greedy or Lazy, which affects whether fields are split over rows or "inlined".
 * [[Pivot]] - Pivot mappings allow dynamic definition of mappings based on data.
-
 * [[FAQ]] - Frequently Asked Questions and answers to common problems.
-
