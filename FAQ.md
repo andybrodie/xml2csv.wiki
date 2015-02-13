@@ -47,7 +47,7 @@ xml2csv has the capability to output trace information that explains what it is 
 
 xml2csv uses Qos Logback http://logback.qos.ch/ to manage logging, so you need to understand Logback to enable this.
 
-If you've cloned xml2csv from Github http://github.com/andybrodie/xml2csv) then using `testsrc\logback-test.xml` will output a __massive__ amount of trace information to the console:
+If you've cloned xml2csv from Github http://github.com/andybrodie/xml2csv then using `testsrc\logback-test.xml` will output a __massive__ amount of trace information to the console:
 
 	java.exe -Dlogback.configurationFile=logback-test.xml -jar xml2csv-standalone.jar _insert your parameters here_
 	
@@ -86,7 +86,7 @@ For more information on configuring Logback, go to http://logback.qos.ch/manual/
 
 ## I've found a bug or have ideas for new features.
 
-Get in touch via [http://github.com/andybrodie/xml2csv].
+Get in touch via http://github.com/andybrodie/xml2csv.
 
 ## I need guaranteed support or custom extensions written.
 
