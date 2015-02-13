@@ -31,11 +31,11 @@ i.e. change your input XML document so the default namespace is the namespace of
 
 The correct way to fix this is to change your configuration file to use a namespace prefix for the mapping configuration:
 
-	<__m__:MappingConfiguration __xmlns:m__="http://locima.com/xml2csv/MappingConfiguration" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-		<__m__:MappingList mappingRoot="data">
-			<__m__:Mapping value=name"/>
-		</__m__:MappingList>
-	</__m__:MappingConfiguration>
+	<m:MappingConfiguration xmlns:m="http://locima.com/xml2csv/MappingConfiguration" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+		<m:MappingList mappingRoot="data">
+			<m:Mapping value=name"/>
+		</m:MappingList>
+	</m:MappingConfiguration>
 
 Now your xml2csv will find and convert your XML document correctly.
 
@@ -70,7 +70,7 @@ You can configure Logback to write the same information to a file, use the follo
 
 	<?xml version="1.0" encoding="UTF-8"?>
 	<configuration>
-		<appender name="__FILE__" class="ch.qos.logback.core.__File__Appender">
+		<appender name="FILE" class="ch.qos.logback.core.FileAppender">
 			<file>xml2csv.log</file>
 			<encoder>
 				<pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
@@ -78,9 +78,9 @@ You can configure Logback to write the same information to a file, use the follo
 		</appender>
 	
 		<root level="trace">
-			<appender-ref ref="__FILE__" />
+			<appender-ref ref="FILE" />
 		</root>
-	</configuration>	
+	</configuration>
 
 onfiguring Logback, go to ([http://logback.qos.ch/manual/configuration.html]).
 
