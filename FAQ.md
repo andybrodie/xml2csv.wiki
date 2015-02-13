@@ -1,7 +1,7 @@
 # FAQ & Common Problems
 
 ## None of my XPath statements match input documents
-You've carefully created a masterpiece of configuration, but every time you run your input document against it an empty file is produced.  It's as if xml2csv is completely ignoring the input.
+You've carefully created a masterpiece of configuration, but every time you run your input document against it an empty file is produced.  xml2csv is completely ignoring the input!
 
 For example:
 
@@ -90,4 +90,4 @@ Get in touch via http://github.com/andybrodie/xml2csv.
 
 ## I need guaranteed support or custom extensions written.
 
-Get in touch Locima directly at `enquiries (at) locima.com`.
+Get in touch with Locima directly at `enquiries (at) locima.com`.
