@@ -12,6 +12,7 @@ This means that the number of fields in a record is dependent on the data in the
 
 Let's use the following XML example file:
 
+
 ## Complex Example
 
 A more complex example can be found in `HeavilyNestedInstance.xml`, and its corresponding `HeavingNestedInlineConfig.xml` input file.
@@ -88,4 +89,4 @@ Intermediate mode causes all the results of mapping execution to be dumped to a 
 
 The implementation of the CSI file is actually just a dump of the results using standard Java serialization which has been zipped.
 
-Using Intermediate mode should be avoided if possible because of the performance penalty of going via an intermediate format.  Pivot mappings, by their definition, cannot avoid this.  However, greedy mappings can use the `minOccurs` and `maxOccurs` values.  If these are set to the _same, non-zero number` then the number of fields output by that mapping is _fixed_, so the usual direct mode (writing straight to CSV) can be used.
+Using Intermediate mode should be avoided if possible because of the performance penalty of going via an intermediate format.  Pivot mappings, by their definition, cannot avoid this.  However, greedy mappings can use the `minOccurs` and `maxOccurs` values.  If these are set to the _same, non-zero number_ then the number of fields output by that mapping is _fixed_, so the usual direct mode (writing straight to CSV) can be used.
