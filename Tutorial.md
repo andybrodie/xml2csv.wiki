@@ -11,18 +11,18 @@ The input directory is simply where xml2csv will search for XML files to process
 
 The output directory is where all the output CSV files are written.  Each time you run xml2csv any existing output files are overwritten.  An option to append to existing files added if someone requests it.
 
-The configuration file explains to xml2csv how to convert each XML to a CSV file.  Because XML files are hierarchial in natural, and contain many 1..n mappings, in the form of parent->descendant relationships, it is not necessarily straightforward to create a flat XML file.  The configuration file allows the user to specify which elements and attributes should be used in each output CSV file.
+The configuration file explains to xml2csv how to convert each XML to a CSV file.  Because XML files are hierarchial in natural, and contain many 1..n mappings, in the form of parent->child relationships, it is not necessarily straightforward to create a flat XML file.  The configuration file allows the user to specify which elements and attributes should be used in each output CSV file.
 
 ## Running xml2csv
 Running xml2csv is very simple.  Both of the Jar files created by the build script are executable:
-	java.exe -jar xml2csv.jar
-	java.exe -jar xml2csv-STANDALONE.jar
+	`java.exe -jar xml2csv.jar`
+	`java.exe -jar xml2csv-STANDALONE.jar`
 Will run the application and, in the case of no parameters being specified, show a usage message explaining all the different parameters.
 
 To run a conversion, use the following:
-	java.exe -jar xml2csv.jar -c _configuration file_ -o _output_directory_ -i _input_directory_
+	`java.exe -jar xml2csv.jar -c _configuration file_ -o _output_directory_ -i _input_directory_`
 For example:
-	java.exe -jar xml2csv.jar -c familyExtract.xml -o output -i input
+	`java.exe -jar xml2csv.jar -c familyExtract.xml -o output -i input`
 
 ## Creating a configuration file
 
