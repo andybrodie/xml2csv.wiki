@@ -2,7 +2,17 @@
 This page, and the various pages linked from it, provided a tutorial that will allow you to get started with xml2csv and understand how to configure it to do what you want.
 
 ## Downloading xml2csv
-_Pending, need to create section on how to download binary (which means I need to make the binary available for direct download), then add section on how to download and build yourself._
+xml2csv releases are available from this site. You [download the latest release](https://github.com/andybrodie/xml2csv/releases/latest) or clone to your own machine and build.
+
+To build xml2csv, you will need:
+1. [Apache Ant](http://ant.apache.org/), suggested version 1.9.4, but 1.6 onwards should be ok.
+2. [Apache Ivy](http://ant.apache.org/ivy/), suggested version 2.4.0.
+
+All other dependencies are downloaded by Ivy.
+
+To build xml2csv, run ant in the root directory of the cloned project.  The default target, `build`, will download all the dependencies using Ivy then compile the source code to a `bin` directory.
+
+If you want to build the standalone jar, then use `ant build-standalone-jar`.  To run the unit tests and get a junit report, run `ant junit-report`.
 
 ## How xml2csv works
 Running xml2csv requires three things: a configuration file(s), an input directory and an output directory.  You only need to specify the first two of these, the current working directory will be used as the output directory if none is specified.
@@ -88,6 +98,6 @@ To run this for yourself, let's say we create a working directory `working`, eit
    
 To run the conversion use the following command line, from your `working` directory:
 
-`java -jar xml2csv-standalone.jar -c PeopleConfig.xml -i input -o output`
+	java -jar xml2csv-standalone.jar -c PeopleConfig.xml -i input -o output
 
 If everything worked correctly, then there will be no output on the console.  If you look in the `output` directory then you will be a new file `People.csv`, containing the output we wanted.

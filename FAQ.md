@@ -84,6 +84,16 @@ You can configure Logback to write the same information to a file, use the follo
 
 For more information on configuring Logback, go to http://logback.qos.ch/manual/configuration.html.
 
+## I can't use XPath 2.0 functions in the `fn` namespace.
+
+You need to declare the `fn` namespace as follows in the configuration XML.  For example:
+
+	<m:MappingConfiguration 
+		xmlns:m="http://locima.com/xml2csv/MappingConfiguration"
+		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+		xmlns:fn="http://www.w3.org/2005/xpath-functions">
+
+
 ## I've found a bug or have ideas for new features.
 
 Get in touch via http://github.com/andybrodie/xml2csv.
