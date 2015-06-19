@@ -10,28 +10,32 @@ It is easiest to explain the concept of groups through examples.  Note that Gree
 
 Take the following input XML file:
 
-	<?xml version="1.0" encoding="UTF-8"?>
-	<root>
-		<names>
-			<name>Benjamin</name>
-			<name>William</name>
-			<name>Lincoln</name>
-		</names>
-		<interests>
-			<interest>Football</interest>
-			<interest>Playing Games</interest>
-			<interest>Cooking</interest>
-		</interests>
-	</root>
-	
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+	<names>
+		<name>Benjamin</name>
+		<name>William</name>
+		<name>Lincoln</name>
+	</names>
+	<interests>
+		<interest>Football</interest>
+		<interest>Playing Games</interest>
+		<interest>Cooking</interest>
+	</interests>
+</root>
+```
+
 We have a list of three people and a list of three interests.  The simplest example conversion of this uses no group specification:
 
-	<m:MappingConfiguration xmlns:m="http://locima.com/xml2csv/MappingConfiguration">
-		<m:MappingList name="GroupDemo1" mappingRoot="root">
-			<m:Mapping xPath="names/name" />
-			<m:Mapping xPath="interests/interest"/>
-		</m:MappingList>
-	</m:MappingConfiguration>
+```xml
+<m:MappingConfiguration xmlns:m="http://locima.com/xml2csv/MappingConfiguration">
+	<m:MappingList name="GroupDemo1" mappingRoot="root">
+		<m:Mapping xPath="names/name" />
+		<m:Mapping xPath="interests/interest"/>
+	</m:MappingList>
+</m:MappingConfiguration>
+```
 
 When executed, xml2csv  matches the first name with the first interest, the second name with the second interest, and the third name with the third interest, like this:
 		
@@ -57,23 +61,27 @@ This is where we need groups.  When defined, each group has a natural number ass
 
 The above output was generated using the following configuration:
 
-	<m:MappingConfiguration xmlns:m="http://locima.com/xml2csv/MappingConfiguration">
-		<m:MappingList name="GroupDemo2" mappingRoot="root">
-			<m:Mapping xPath="names/name" group="1"/>
-			<m:Mapping xPath="interests/interest" group="2"/>
-		</m:MappingList>
-	</m:MappingConfiguration>
+```xml
+<m:MappingConfiguration xmlns:m="http://locima.com/xml2csv/MappingConfiguration">
+	<m:MappingList name="GroupDemo2" mappingRoot="root">
+		<m:Mapping xPath="names/name" group="1"/>
+		<m:Mapping xPath="interests/interest" group="2"/>
+	</m:MappingList>
+</m:MappingConfiguration>
+```
 
 Note the use of `group="1"` and `group="2"` in the `Mapping` declarations.  This tells xml2csv to repeat the group 1 results for every single value returned by group 2.
 
 Groups are managed in ascending order of group number.  So, if we swap the group number around, as shown below, you can see that now xml2csv will not  move to the next value matched by `names/name` until all all values of `interests/interest` have been iterated:
 
+```xml
 	<m:MappingConfiguration xmlns:m="http://locima.com/xml2csv/MappingConfiguration">
 		<m:MappingList name="GroupDemo3" mappingRoot="root">
 			<m:Mapping xPath="names/name" group="2"/>
 			<m:Mapping xPath="interests/interest" group="1"/>
 		</m:MappingList>
 	</m:MappingConfiguration>
+```
 
 	names_name,interests_interest
 	Benjamin,Football
@@ -105,10 +113,12 @@ The following is the algorithm for allocating a group number to a parent contain
 
 As stated at the top of this document, greedy groups cannot have group numbers.  If a group number is specified for a greedy mapping then it will be ignored:
 
-	<m:MappingList name="GroupDemo3" mappingRoot="root">
-		<m:Mapping xPath="names/name" behaviour="Greedy" group="1" /> <!-- Group will be ignored! -->
-		<m:Mapping xPath="interests/interest" group="2"/>
-	</m:MappingList>
+```xml
+<m:MappingList name="GroupDemo3" mappingRoot="root">
+	<m:Mapping xPath="names/name" behaviour="Greedy" group="1" /> <!-- Group will be ignored! -->
+	<m:Mapping xPath="interests/interest" group="2"/>
+</m:MappingList>
+```
 
 	names_name,names_name,names_name,interests_interest
 	Benjamin,William,Lincoln,Football
@@ -122,32 +132,36 @@ Setting a container and a mapping to the same group number is rarely desired and
 
 Take the following example XML and configuration:
 
-	<?xml version="1.0" encoding="UTF-8"?>
-	<baskets>
-		<basket>
-			<fruit>Apple</fruit>
-			<fruit>Pear</fruit>
-			<fruit>Banana</fruit>
-		</basket>
-		<basket>
-			<fruit>Strawberry</fruit>
-			<fruit>Raspberry</fruit>
-			<fruit>Gooseberry</fruit>
-		</basket>
-		<basket>
-			<fruit>Kumquat</fruit>
-			<fruit>Tomato</fruit>
-			<fruit>Ackee</fruit>
-		</basket>
-	</baskets>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<baskets>
+	<basket>
+		<fruit>Apple</fruit>
+		<fruit>Pear</fruit>
+		<fruit>Banana</fruit>
+	</basket>
+	<basket>
+		<fruit>Strawberry</fruit>
+		<fruit>Raspberry</fruit>
+		<fruit>Gooseberry</fruit>
+	</basket>
+	<basket>
+		<fruit>Kumquat</fruit>
+		<fruit>Tomato</fruit>
+		<fruit>Ackee</fruit>
+	</basket>
+</baskets>
+```
 
-	<?xml version="1.0" encoding="UTF-8"?>
-	<!--Show what happens when you set contains and mappings to the same group number -->
-	<m:MappingConfiguration xmlns:m="http://locima.com/xml2csv/MappingConfiguration" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-		<m:MappingList name="FruitBasket" group="1" mappingRoot="root/basket">
-			<m:Mapping xPath="fruit" />
-		</m:MappingList>
-	</m:MappingConfiguration>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!--Show what happens when you set contains and mappings to the same group number -->
+<m:MappingConfiguration xmlns:m="http://locima.com/xml2csv/MappingConfiguration" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<m:MappingList name="FruitBasket" group="1" mappingRoot="root/basket">
+		<m:Mapping xPath="fruit" />
+	</m:MappingList>
+</m:MappingConfiguration>
+```
 
 > Note that we've only coerced the the group for the MappingList.  This shows how easy it is to screw up when only specifying group numbers on some elements.  What's happening here is that the `MappingList` and the `Mapping` are both using group 1.
 
@@ -163,21 +177,23 @@ What's happening inside xml2csv is as follows:
 1. xml2csv finds a container with three results (three baskets) and a three mapping results with three results each.
 2. As they share the same group number, for each record, increment the index of the group we're processing.
 3. For the first record, pull the first record from group 1 for both container and mapping.  So this is:
-
-		<basket>
-			<fruit>Apple</fruit>
-			<fruit>Pear</fruit>
-			<fruit>Banana</fruit>
-		</basket>
+```xml
+<basket>
+	<fruit>Apple</fruit>
+	<fruit>Pear</fruit>
+	<fruit>Banana</fruit>
+</basket>
+```
 4. And, pull the first field, i.e. `Apple`
 5. The record is complete (as both container and mapping are Lazy), so move on to the next record and increment the group index.
 6. For the second record, get the second container and second mapping.  So the basket is:
-
-			<basket>
-				<fruit>Strawberry</fruit>
-				<fruit>Raspberry</fruit>
-				<fruit>Gooseberry</fruit>
-			</basket>
+```xml
+<basket>
+	<fruit>Strawberry</fruit>
+	<fruit>Raspberry</fruit>
+	<fruit>Gooseberry</fruit>
+</basket>
+```
 7. And the second item in this basket is `Raspberry`.
 8. Repeat for the third record.
 

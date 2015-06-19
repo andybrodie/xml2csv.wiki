@@ -5,37 +5,45 @@ You've carefully created a masterpiece of configuration, but every time you run 
 
 For example:
 
-	<data>
-		<name>Andy</name>
-		<name>Bob</name>
-	</data>
+```xml
+<data>
+	<name>Andy</name>
+	<name>Bob</name>
+</data>
+```
 	
 This is my configuration:
 
-	<MappingConfiguration xmlns="http://locima.com/xml2csv/MappingConfiguration" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-		<MappingList mappingRoot="data">
-			<Mapping value=name"/>
-		</MappingList>
-	</MappingConfiguration>
+```xml
+<MappingConfiguration xmlns="http://locima.com/xml2csv/MappingConfiguration" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<MappingList mappingRoot="data">
+		<Mapping value=name"/>
+	</MappingList>
+</MappingConfiguration>
+```
 	
 This looks perfectly reasonable, except for one thing: __xml2csv is namespace aware__ and your XPath expressions of `data` and `name` are all in the context of the default namespace __of the configuration file__, which you have set to map to the URI: `xmlns="http://locima.com/xml2csv/MappingConfiguration"`.
 
 There's two ways to fix this.  The bad way is this:
 
-	<data xmlns="http://locima.com/xml2csv/MappingConfiguration">
-		<name>Andy</name>
-		<name>Bob</name>
-	</data>
+```xml
+<data xmlns="http://locima.com/xml2csv/MappingConfiguration">
+	<name>Andy</name>
+	<name>Bob</name>
+</data>
+```
 	
 i.e. change your input XML document so the default namespace is the namespace of the mapping configuration file.  This is obviously a ridiculous thing to do.
 
 The correct way to fix this is to change your configuration file to use a namespace prefix for the mapping configuration:
 
-	<m:MappingConfiguration xmlns:m="http://locima.com/xml2csv/MappingConfiguration" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-		<m:MappingList mappingRoot="data">
-			<m:Mapping value=name"/>
-		</m:MappingList>
-	</m:MappingConfiguration>
+```xml
+<m:MappingConfiguration xmlns:m="http://locima.com/xml2csv/MappingConfiguration" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<m:MappingList mappingRoot="data">
+		<m:Mapping value=name"/>
+	</m:MappingList>
+</m:MappingConfiguration>
+```
 
 Now your xml2csv will find and convert your XML document correctly.
 
@@ -53,34 +61,38 @@ If you've cloned xml2csv from Github http://github.com/andybrodie/xml2csv then u
 	
 The text of this Logback configuration is as follows:
 
-	<?xml version="1.0" encoding="UTF-8"?>
-	<configuration>
-		<appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
-			<encoder>
-				<pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
-			</encoder>
-		</appender>
-	
-		<root level="trace">
-			<appender-ref ref="STDOUT" />
-		</root>
-	</configuration>	
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+	<appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+		<encoder>
+			<pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+		</encoder>
+	</appender>
+
+	<root level="trace">
+		<appender-ref ref="STDOUT" />
+	</root>
+</configuration>	
+```
 	
 You can configure Logback to write the same information to a file, use the following configuration:
 
-	<?xml version="1.0" encoding="UTF-8"?>
-	<configuration>
-		<appender name="FILE" class="ch.qos.logback.core.FileAppender">
-			<file>xml2csv.log</file>
-			<encoder>
-				<pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
-			</encoder>
-		</appender>
-	
-		<root level="trace">
-			<appender-ref ref="FILE" />
-		</root>
-	</configuration>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+	<appender name="FILE" class="ch.qos.logback.core.FileAppender">
+		<file>xml2csv.log</file>
+		<encoder>
+			<pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+		</encoder>
+	</appender>
+
+	<root level="trace">
+		<appender-ref ref="FILE" />
+	</root>
+</configuration>
+```
 
 For more information on configuring Logback, go to http://logback.qos.ch/manual/configuration.html.
 
@@ -88,12 +100,13 @@ For more information on configuring Logback, go to http://logback.qos.ch/manual/
 
 You need to declare the `fn` namespace as follows in the configuration XML.  For example:
 
-	<m:MappingConfiguration 
-		xmlns:m="http://locima.com/xml2csv/MappingConfiguration"
-		xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
-		xmlns:fn="http://www.w3.org/2005/xpath-functions">
-
-
+```xml
+<m:MappingConfiguration 
+	xmlns:m="http://locima.com/xml2csv/MappingConfiguration"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:fn="http://www.w3.org/2005/xpath-functions">
+```
+	
 ## I've found a bug or have ideas for new features.
 
 Get in touch via http://github.com/andybrodie/xml2csv.

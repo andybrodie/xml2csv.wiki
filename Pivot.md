@@ -4,43 +4,47 @@ Pivot mappings are very useful when the desired structure of the CSV file is dep
 
 For example, take the following XML document:
 
-	<?xml version="1.0" encoding="UTF-8"?>
-	<family>
-		<record>
-			<field name="name" value="Tom" />
-			<field name="age" value="32" />
-			<field name="address" value="Home" />
-		</record>
-		<record>
-			<field name="title" value="Dr" />
-			<field name="address" value="Home" />
-			<field name="age" value="20" />
-			<field name="name" value="Dick" />
-		</record>
-		<record>
-			<field name="name" value="Harry" />
-			<field name="age" value="44" />
-			<field name="address" value="Away" />
-			<field name="title" value="Mr" />
-		</record>
-		<record>
-			<field name="age" value="10" />
-			<field name="suffix" value="Jr" />
-			<field name="name" value="John" />
-		</record>
-	</family>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<family>
+	<record>
+		<field name="name" value="Tom" />
+		<field name="age" value="32" />
+		<field name="address" value="Home" />
+	</record>
+	<record>
+		<field name="title" value="Dr" />
+		<field name="address" value="Home" />
+		<field name="age" value="20" />
+		<field name="name" value="Dick" />
+	</record>
+	<record>
+		<field name="name" value="Harry" />
+		<field name="age" value="44" />
+		<field name="address" value="Away" />
+		<field name="title" value="Mr" />
+	</record>
+	<record>
+		<field name="age" value="10" />
+		<field name="suffix" value="Jr" />
+		<field name="name" value="John" />
+	</record>
+</family>
+```
 	
 Here we can see that the XML file contains descriptions of people.  What we could do is define the following mapping to extract this data, based on the knowledge that the attributes in use are `name`, `age`, `address`, `title`, `suffix`:
 	
-	<m:MappingConfiguration xmlns:m="http://locima.com/xml2csv/MappingConfiguration" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-		<m:MappingList name="SimplePivotOutput" mappingRoot="family/record">
-			<m:Mapping name="name" xPath="field[@name='name']/@value" />
-			<m:Mapping name="age" xPath="field[@name='age']/@value" />
-			<m:Mapping name="address" xPath="field[@name='address']/@value" />
-			<m:Mapping name="title" xPath="field[@name='title']/@value" />
-			<m:Mapping name="suffix" xPath="field[@name='suffix']/@value" />
-		</m:MappingList>
-	</m:MappingConfiguration>
+```xml
+<m:MappingConfiguration xmlns:m="http://locima.com/xml2csv/MappingConfiguration" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<m:MappingList name="SimplePivotOutput" mappingRoot="family/record">
+		<m:Mapping name="name" xPath="field[@name='name']/@value" />
+		<m:Mapping name="age" xPath="field[@name='age']/@value" />
+		<m:Mapping name="address" xPath="field[@name='address']/@value" />
+		<m:Mapping name="title" xPath="field[@name='title']/@value" />
+		<m:Mapping name="suffix" xPath="field[@name='suffix']/@value" />
+	</m:MappingList>
+</m:MappingConfiguration>
+```
 	
 It's clear that there are two major problems with this configuration:
 
@@ -57,13 +61,15 @@ _However_, it does work:
 
 Pivot mappings overcome both of these problems.  Here is a configuration file that outputs exactly the same outputs _and_ will cope with any new fields added at a later date:
 
-	<m:MappingConfiguration xmlns:m="http://locima.com/xml2csv/MappingConfiguration" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-		<m:PivotMapping name="SimplePivotOutput"
-						mappingRoot="family/record"
-						kvPairRoot="field"
-						keyXPath="@name"
-						valueXPath="@value" />
-	</m:MappingConfiguration>
+```xml
+<m:MappingConfiguration xmlns:m="http://locima.com/xml2csv/MappingConfiguration" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<m:PivotMapping name="SimplePivotOutput"
+					mappingRoot="family/record"
+					kvPairRoot="field"
+					keyXPath="@name"
+					valueXPath="@value" />
+</m:MappingConfiguration>
+```
 	
 Because `PivotMapping`s are effectively containers, they can exist as top-level elements of the configuration.
 

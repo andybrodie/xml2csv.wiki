@@ -17,52 +17,56 @@ Let's use the following XML example file:
 
 A more complex example can be found in `HeavilyNestedInstance.xml`, and its corresponding `HeavingNestedInlineConfig.xml` input file.
 
-	<?xml version="1.0" encoding="UTF-8"?>
-	<Level1 data="L1_1">
-		<Level2 data="L2_1_1">
-			<Level3 data="L3_1_1">
-				<Level4 data="L4_1_1_1_1" />
-				<Level4 data="L4_1_1_1_2" />
-			</Level3>
-			<Level3 data="L3_1_1_2">
-				<Level4 data="L4_1_1_2_1" />
-				<Level4 data="L4_1_1_2_2" />
-				<Level4 data="L4_1_1_2_3" />
-				<Level4 data="L4_1_1_2_4" />
-				<Level4 data="L4_1_1_2_5" />
-				<Level4 data="L4_1_1_2_6" />
-			</Level3>
-		</Level2>
-		<Level2 data="L2_1_2">
-			<Level3 data="L3_1_2_1">
-				<Level4 data="L4_1_2_1_1" />
-				<Level4 data="L4_1_2_1_2" />
-			</Level3>
-			<Level3 data="L3_1_2_2">
-				<Level4 data="L4_1_2_2_1" />
-				<Level4 data="L4_1_2_2_2" />
-				<Level4 data="L4_1_2_2_3" />
-			</Level3>
-			<Level3 data="L3_1_2_3"/>
-		</Level2>
-		<Level2 data="L2_1_3"/>
-		<Level2 data="L2_1_4"/>
-	</Level1>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<Level1 data="L1_1">
+	<Level2 data="L2_1_1">
+		<Level3 data="L3_1_1">
+			<Level4 data="L4_1_1_1_1" />
+			<Level4 data="L4_1_1_1_2" />
+		</Level3>
+		<Level3 data="L3_1_1_2">
+			<Level4 data="L4_1_1_2_1" />
+			<Level4 data="L4_1_1_2_2" />
+			<Level4 data="L4_1_1_2_3" />
+			<Level4 data="L4_1_1_2_4" />
+			<Level4 data="L4_1_1_2_5" />
+			<Level4 data="L4_1_1_2_6" />
+		</Level3>
+	</Level2>
+	<Level2 data="L2_1_2">
+		<Level3 data="L3_1_2_1">
+			<Level4 data="L4_1_2_1_1" />
+			<Level4 data="L4_1_2_1_2" />
+		</Level3>
+		<Level3 data="L3_1_2_2">
+			<Level4 data="L4_1_2_2_1" />
+			<Level4 data="L4_1_2_2_2" />
+			<Level4 data="L4_1_2_2_3" />
+		</Level3>
+		<Level3 data="L3_1_2_3"/>
+	</Level2>
+	<Level2 data="L2_1_3"/>
+	<Level2 data="L2_1_4"/>
+</Level1>
+```
 
 For clarity, this document has 4 levels of hierarchy.  The top level is `Level1`, then children of that are `Level2`, then `Level3` and `Level4`.  The configuration file we're going to use with this is as follows:
 
-	<?xml version="1.0" encoding="UTF-8"?>
-	<!-- Output every Level2 element's data in a single row, i.e. inline levels 3 and 4 -->
-	<m:MappingConfiguration xmlns:m="http://locima.com/xml2csv/MappingConfiguration" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-		<m:MappingList name="HeavilyNestedInstance" mappingRoot="/Level1/Level2">
-			<m:Mapping name="Level1" xPath="../@data" behaviour="Lazy" group="1" />
-			<m:Mapping name="Level2" xPath="@data" behaviour="Lazy" group="1" />
-			<m:MappingList name="Level3List" mappingRoot="Level3" behaviour="Greedy">
-				<m:Mapping name="Level3" xPath="@data" behaviour="Greedy" group="2" nameFormat="WithParentCount" />
-				<m:Mapping name="Level4" xPath="Level4/@data" behaviour="Greedy" group="2" nameFormat="Custom" customNameFormat="%1$s_%4$d_%2$d" />
-			</m:MappingList>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Output every Level2 element's data in a single row, i.e. inline levels 3 and 4 -->
+<m:MappingConfiguration xmlns:m="http://locima.com/xml2csv/MappingConfiguration" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<m:MappingList name="HeavilyNestedInstance" mappingRoot="/Level1/Level2">
+		<m:Mapping name="Level1" xPath="../@data" behaviour="Lazy" group="1" />
+		<m:Mapping name="Level2" xPath="@data" behaviour="Lazy" group="1" />
+		<m:MappingList name="Level3List" mappingRoot="Level3" behaviour="Greedy">
+			<m:Mapping name="Level3" xPath="@data" behaviour="Greedy" group="2" nameFormat="WithParentCount" />
+			<m:Mapping name="Level4" xPath="Level4/@data" behaviour="Greedy" group="2" nameFormat="Custom" customNameFormat="%1$s_%4$d_%2$d" />
 		</m:MappingList>
-	</m:MappingConfiguration>
+	</m:MappingList>
+</m:MappingConfiguration>
+```
 	
 This mapping configuration instructs xml2csv to put all the values of `Level1` and `Level2` in pairs on separate records.  However, all the `Level3` and `Level4` values should be flattened in to a single record.
 
