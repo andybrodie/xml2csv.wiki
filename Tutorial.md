@@ -33,13 +33,13 @@ Running xml2csv is very simple.  Both of the Jar files created by the build scri
 	
 Will run the application and, in the case of no parameters being specified, show a usage message explaining all the different parameters.
 
-To run a conversion, use the following:
+To run a conversion, use the following form:
 	
-	java.exe -jarxml2csv-standalone-v0.2.jar -c _configuration file_ -o _output_directory_ -i _input_directory_
+	java.exe -jar xml2csv-standalone-v0.2.jar -c configuration file -o output_directory  input_directory
 
 For example:
 
-	java.exe -jar xml2csv-standalone-v0.2.jar -c familyExtract.xml -o output -i input	
+	java.exe -jar xml2csv-standalone-v0.2.jar -c familyExtract.xml -o output input1 input2 inputN
 
 ## Creating a configuration file
 
@@ -82,14 +82,16 @@ Let's say I want my output, `People.csv`, to be in this format:
 	
 This is the mapping, `PeopleConfig.xml`, that will produce that output:
 
-	<?xml version="1.0" encoding="UTF-8"?>
-	<m:MappingConfiguration xmlns:m="http://locima.com/xml2csv/MappingConfiguration" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-		<m:MappingList mappingRoot="/people/person" name="People">
-			<m:Mapping name="Last Name" xPath="@lastname" />
-			<m:Mapping name="First Name" xPath="firstname" />
-			<m:Mapping name="Age" xPath="age" />
-		</m:MappingList>
-	</m:MappingConfiguration>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<m:MappingConfiguration xmlns:m="http://locima.com/xml2csv/MappingConfiguration" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<m:MappingList mappingRoot="/people/person" name="People">
+		<m:Mapping name="Last Name" xPath="@lastname" />
+		<m:Mapping name="First Name" xPath="firstname" />
+		<m:Mapping name="Age" xPath="age" />
+	</m:MappingList>
+</m:MappingConfiguration>
+```
 
 To run this for yourself, let's say we create a working directory `working`, either `~/working` or
 `%USER_PROFILE%\working`.  Save `xml2csv-standalone.jar` and `People.xml` in a subdirectory called `input`, store `PeopleConfig.xml` in `working` and create an `output` folder.
