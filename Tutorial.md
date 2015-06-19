@@ -51,26 +51,30 @@ If you want your IDE to help you create and edit files, then the XML Schema (XSD
 
 Here's an empty configuration file: 
 
-	<?xml version="1.0" encoding="UTF-8"?>
-	<m:MappingConfiguration
-		xmlns:m="http://locima.com/xml2csv/MappingConfiguration" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-	</m:MappingConfiguration>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<m:MappingConfiguration
+	xmlns:m="http://locima.com/xml2csv/MappingConfiguration" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+</m:MappingConfiguration>
+```
 
 ### Your first mapping
 
 Let's create a sample XML document `People.xml` from which we're going to extract some CSV files:
 
-	<?xml version="1.0" encoding="UTF-8"?>
-	<people>
-		<person lastname="Smith">
-			<firstname>Bob</firstname>
-			<age>30</age>
-		</person>
-		<person lastname="Jones">
-			<firstname>Wendy</firstname>
-			<age>31</age>
-		</person>
-	</people>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<people>
+	<person lastname="Smith">
+		<firstname>Bob</firstname>
+		<age>30</age>
+	</person>
+	<person lastname="Jones">
+		<firstname>Wendy</firstname>
+		<age>31</age>
+	</person>
+</people>
+```
 
 This XML file defines two people, Bob Smith (aged 30) and Wendy Jones (aged 31).
 
