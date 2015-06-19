@@ -6,7 +6,7 @@ It is easiest to explain the concept of groups through examples.  Note that Gree
 ## Groups in Action
 
 > Note that if you want to run this for yourself, then the following command line from the cloned repo will do it:
-> `java -jar xml2csv-standalone.jar -c testdata\GroupDemoConfig.xml -i testdata\GroupDemo.xml -o .`
+> `java -jar xml2csv-standalone.jar -c testdata\GroupDemoConfig.xml testdata\GroupDemo.xml -o .`
 
 Take the following input XML file:
 

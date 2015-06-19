@@ -111,6 +111,6 @@ To run this for yourself, let's say we create a working directory `working`, eit
    
 To run the conversion use the following command line, from your `working` directory:
 
-	java -jar xml2csv-standalone.jar -c PeopleConfig.xml -i input -o output
+	java -jar xml2csv-standalone.jar -c PeopleConfig.xml -o output input
 
 If everything worked correctly, then there will be no output on the console.  If you look in the `output` directory then you will be a new file `People.csv`, containing the output we wanted.
